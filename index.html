@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高中生物选择性必修二：种群数量的变化 (网课资源)</title>
+  <style>
+    :root {
+      --primary: #2c5f2d;
+      --primary-light: #3a7d3e;
+      --secondary: #97bc62;
+      --accent: #f4a261;
+      --danger: #e53935;
+      --info: #1565c0;
+      --bg: #f4f7f6;
+      --text: #333;
+      --card-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      line-height: 1.8;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    /* ===== Header ===== */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #1a4a1c 100%);
+      color: white;
+      padding: 3rem 1rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+      animation: pulse 8s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.1); opacity: 1; } }
+    header h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 0.5rem; position: relative; }
+    header p { opacity: 0.9; font-size: 0.95rem; position: relative; }
+
+    /* ===== Sticky TOC Nav ===== */
+    .toc-bar {
+      position: sticky; top: 0; background: white; z-index: 999;
+      display: flex; overflow-x: auto; border-bottom: 1px solid #e0e0e0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      scrollbar-width: none;
+    }
+    .toc-bar::-webkit-scrollbar { display: none; }
+    .toc-bar a {
+      padding: 0.9rem 1.2rem; white-space: nowrap; text-decoration: none;
+      color: #555; font-size: 0.9rem; font-weight: 500;
+      border-bottom: 3px solid transparent; transition: all 0.2s;
+    }
+    .toc-bar a:hover, .toc-bar a.active {
+      color: var(--primary); border-bottom-color: var(--primary); background: #f9fdf9;
+    }
+
+    /* ===== Progress Bar ===== */
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: var(--secondary); z-index: 1000; transition: width 0.2s ease;
+    }
+
+    /* ===== Container & Sections ===== */
+    .container { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+    .section {
+      background: white; border-radius: var(--radius); padding: 2rem;
+      margin-bottom: 2rem; box-shadow: var(--card-shadow);
+      opacity: 0; transform: translateY(20px); animation: fadeInUp 0.6s ease forwards;
+    }
+    @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+    h2 {
+      color: var(--primary); border-bottom: 3px solid var(--secondary);
+      padding-bottom: 0.6rem; margin-bottom: 1.2rem; font-size: 1.4rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    h3 { color: var(--primary-light); margin: 1.2rem 0 0.6rem; font-size: 1.15rem; }
+    p { margin-bottom: 0.8rem; }
+    ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+    li { margin-bottom: 0.4rem; }
+
+    /* ===== Components ===== */
+    .interactive-box {
+      background: #e8f5e9; border-left: 4px solid var(--primary);
+      padding: 1.2rem 1.5rem; margin: 1.2rem 0; border-radius: 0 8px 8px 0;
+    }
+    .warning-box {
+      background: #fff3e0; border-left: 4px solid var(--accent);
+      padding: 1rem 1.5rem; margin: 1rem 0; border-radius: 0 8px 8px 0;
+    }
+    .badge {
+      display: inline-block; background: var(--secondary); color: white;
+      padding: 0.15rem 0.6rem; border-radius: 12px; font-size: 0.75rem;
+      margin-right: 0.3rem; font-weight: 600; vertical-align: middle;
+    }
+    .badge-orange { background: var(--accent); }
+    .badge-blue { background: var(--info); }
+    .badge-red { background: var(--danger); }
+    
+    .formula {
+      background: #f1f3f5; padding: 0.4rem 0.8rem; border-radius: 6px;
+      font-family: 'Courier New', monospace; display: inline-block;
+      margin: 0.2rem 0; font-weight: bold; border: 1px solid #e0e0e0; font-size: 1.05em;
+    }
+
+    .knowledge-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem; margin: 1rem 0;
+    }
+    .knowledge-card {
+      background: #fafcfb; padding: 1.3rem; border-radius: 10px;
+      border: 1px solid #e9ecef; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .knowledge-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.06); }
+
+    /* ===== Accordion (Details/Summary) ===== */
+    details {
+      border: 1px solid #e0e0e0; border-radius: 8px; margin: 1rem 0;
+      background: #fcfcfc; overflow: hidden;
+    }
+    summary {
+      padding: 1rem 1.2rem; font-weight: 600; cursor: pointer;
+      background: #f8f9fa; display: flex; justify-content: space-between; align-items: center;
+      list-style: none; user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; font-size: 1.4rem; color: var(--primary); transition: transform 0.2s; }
+    details[open] summary::after { content: '−'; }
+    details[open] summary { border-bottom: 1px solid #e0e0e0; background: #f1f8f1; }
+    .details-content { padding: 1.2rem; }
+
+    /* ===== Canvas & Controls ===== */
+    .chart-container {
+      background: white; border: 1px solid #e0e0e0; border-radius: 8px;
+      padding: 1rem; margin: 1.5rem 0; text-align: center;
+    }
+    canvas { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .chart-controls {
+      display: flex; gap: 0.6rem; justify-content: center;
+      margin-top: 1rem; flex-wrap: wrap;
+    }
+    .chart-btn {
+      padding: 0.4rem 1rem; border: 2px solid var(--primary); background: white;
+      color: var(--primary); border-radius: 20px; cursor: pointer;
+      font-size: 0.85rem; transition: all 0.2s;
+    }
+    .chart-btn:hover, .chart-btn.active { background: var(--primary); color: white; }
+
+    /* ===== Slider ===== */
+    .slider-container { margin: 1rem 0; }
+    input[type="range"] {
+      width: 100%; height: 6px; -webkit-appearance: none; background: #ddd;
+      border-radius: 3px; outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 20px; height: 20px; background: var(--primary);
+      border-radius: 50%; cursor: pointer;
+    }
+
+    /* ===== Quiz ===== */
+    .quiz-option {
+      display: block; padding: 0.9rem 1.2rem; margin: 0.6rem 0; background: #f5f5f5;
+      border: 2px solid transparent; border-radius: 8px; cursor: pointer;
+      transition: all 0.25s; position: relative; padding-left: 2.8rem;
+    }
+    .quiz-option::before {
+      content: attr(data-letter); position: absolute; left: 0.8rem; top: 50%;
+      transform: translateY(-50%); width: 1.5rem; height: 1.5rem; border-radius: 50%;
+      background: #ddd; display: flex; align-items: center; justify-content: center;
+      font-weight: bold; font-size: 0.8rem; color: #555; transition: all 0.25s;
+    }
+    .quiz-option:hover:not(.disabled) { background: #e8f5e9; border-color: var(--secondary); }
+    .quiz-option.correct { background: #c8e6c9; border-color: #2e7d32; }
+    .quiz-option.correct::before { background: #2e7d32; color: white; }
+    .quiz-option.wrong { background: #ffcdd2; border-color: #c62828; }
+    .quiz-option.wrong::before { background: #c62828; color: white; }
+    .quiz-option.show-correct { background: #e8f5e9; border-color: #4caf50; }
+    .quiz-option.disabled { pointer-events: none; opacity: 0.85; }
+    .explanation {
+      display: none; background: #fff8e1; border: 1px solid #ffe082;
+      border-radius: 8px; padding: 1rem; margin-top: 1rem; font-size: 0.95rem;
+    }
+    .explanation.show { display: block; }
+
+    /* ===== Calculator ===== */
+    .calc-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: end;
+    }
+    .calc-grid label { display: block; font-weight: 600; margin-bottom: 0.3rem; font-size: 0.9rem; }
+    .calc-grid input {
+      width: 100%; padding: 0.6rem; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem;
+    }
+    .calc-result {
+      grid-column: 1 / -1; background: #e3f2fd; padding: 1rem; border-radius: 8px;
+      text-align: center; font-size: 1.1rem; font-weight: bold; color: var(--info);
+    }
+
+    /* ===== Table ===== */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1rem 0; }
+    .data-table th {
+      background: var(--primary); color: white; padding: 0.8rem; text-align: left;
+    }
+    .data-table th:first-child { border-radius: 8px 0 0 0; }
+    .data-table th:last-child { border-radius: 0 8px 0 0; }
+    .data-table td { padding: 0.7rem; border-bottom: 1px solid #eee; }
+    .data-table tr:nth-child(even) { background: #fafafa; }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center; padding: 2.5rem 1rem; color: #888; font-size: 0.85rem;
+      border-top: 1px solid #eee; margin-top: 1rem; background: white;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 600px) {
+      .container { padding: 1rem; }
+      .section { padding: 1.3rem; }
+      .knowledge-grid { grid-template-columns: 1fr; }
+      .calc-grid { grid-template-columns: 1fr; }
+      .toc-bar a { padding: 0.8rem 0.9rem; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header>
+    <h1>🌿 种群数量的变化</h1>
+    <p>高中生物选择性必修二 · 第1章第2节 | 师范专业课程作业：网课资源构建项目</p>
+  </header>
+
+  <!-- Sticky Navigation -->
+  <nav class="toc-bar" id="tocBar">
+    <a href="#sec-intro" class="active">导入</a>
+    <a href="#sec-model">模型建构</a>
+    <a href="#sec-j">"J"形增长</a>
+    <a href="#sec-s">"S"形增长</a>
+    <a href="#sec-fluctuation">波动与下降</a>
+    <a href="#sec-exp">探究实验</a>
+    <a href="#sec-quiz">随堂测验</a>
+    <a href="#sec-summary">总结拓展</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- Section 1: 导入 -->
+    <div class="section" id="sec-intro">
+      <h2>📖 情境导入：微藻养殖创业计划</h2>
+      <p>假设你和团队创办了一家微藻生物科技公司，初期在理想条件下培养小球藻：</p>
+      <ul>
+        <li>第1天：100个</li>
+        <li>第2天：200个</li>
+        <li>第3天：400个……</li>
+        <li><strong>第15天后</strong>：培养液变浑浊，藻类数量不再增长，甚至部分死亡。</li>
+      </ul>
+      <p><strong>核心问题：</strong>种群数量为什么会发生这样的变化？其背后的数学规律和生态学原理是什么？</p>
+      <div class="interactive-box">
+        <strong>💡 [课前思考]</strong> 请用1句话描述你观察到的数量变化规律，并猜测后期的限制因素。<br>
+        <input type="text" id="thought-input" style="width:100%; padding:0.6rem; margin-top:0.5rem; border:2px solid #ddd; border-radius:6px;" placeholder="例如：前期成倍增加，后期受营养限制停止增长...">
+        <button onclick="saveThought()" style="margin-top:0.6rem; padding:0.6rem 1.5rem; background:var(--primary); color:white; border:none; border-radius:6px; cursor:pointer; font-weight:600;">提交思考</button>
+        <div id="thought-feedback" style="margin-top:0.6rem; font-style:italic; display:none;"></div>
+      </div>
+    </div>
+
+    <!-- Section 2: 模型建构 -->
+    <div class="section" id="sec-model">
+      <h2>📐 一、建构种群增长模型的方法</h2>
+      <p>在描述、解释和预测种群数量的变化时，常常需要建立<strong>数学模型</strong>。数学模型的表现形式包括<strong>数学公式</strong>和<strong>曲线图</strong>。</p>
+      
+      <h3>建构数学模型的一般步骤</h3>
+      <div class="knowledge-grid">
+        <div class="knowledge-card">
+          <h3>1. 观察现象</h3>
+          <p>观察研究对象，提出问题。例如：细菌每20min分裂一次，数量如何变化？</p>
+        </div>
+        <div class="knowledge-card">
+          <h3>2. 提出假设</h3>
+          <p>提出合理的假设。例如：在资源和空间无限、无天敌的理想条件下。</p>
+        </div>
+        <div class="knowledge-card">
+          <h3>3. 建立模型</h3>
+          <p>用适当的数学形式表达。例如：推导公式 <span class="formula">N<sub>n</sub> = 2<sup>n</sup></span> 或绘制曲线。</p>
+        </div>
+        <div class="knowledge-card">
+          <h3>4. 检验修正</h3>
+          <p>通过进一步实验或观察，对模型进行检验和修正。</p>
+        </div>
+      </div>
+      
+      <div class="interactive-box">
+        <strong>📌 [概念辨析]</strong> 曲线图与数学公式相比，各有什么优缺点？<br>
+        <span style="color:#555;">曲线图能直观地反映出种群数量的变化趋势，但不够精确；数学公式能精确计算，但不够直观。两者常结合使用。</span>
+      </div>
+    </div>
+
+    <!-- Section 3: J形增长 -->
+    <div class="section" id="sec-j">
+      <h2>📈 二、种群增长的“J”形曲线</h2>
+      
+      <h3>1. 产生条件</h3>
+      <p><span class="badge">理想状态</span> 食物和空间条件充裕、气候适宜、没有天敌和其他竞争物种等。</p>
+      
+      <h3>2. 数学模型</h3>
+      <p>公式：<span class="formula">N<sub>t</sub> = N<sub>0</sub> × λ<sup>t</sup></span></p>
+      <ul>
+        <li><strong>N<sub>0</sub></strong>：该种群的起始数量</li>
+        <li><strong>t</strong>：时间（年/天等）</li>
+        <li><strong>N<sub>t</sub></strong>：t年后该种群的数量</li>
+        <li><strong>λ</strong>：该种群数量是前一年的倍数（<strong>λ = N<sub>t+1</sub> / N<sub>t</sub></strong>）</li>
+      </ul>
+
+      <div class="interactive-box">
+        <strong>🎛️ [互动探究] λ 值对种群数量的影响</strong>
+        <p>拖动下方滑块改变 λ 的值，观察种群数量变化趋势：</p>
+        <div class="slider-container">
+          <input type="range" id="lambdaSlider" min="0.5" max="2.0" step="0.1" value="1.5">
+          <p style="text-align:center; font-size:1.2rem; font-weight:bold; margin-top:0.5rem;">
+            当前 λ = <span id="lambdaValue" style="color:var(--primary);">1.5</span> 
+            <span id="lambdaStatus" class="badge">种群数量增加</span>
+          </p>
+        </div>
+        <p style="font-size:0.9rem; color:#555; text-align:center;">
+          提示：当 λ>1 时增加；λ=1 时稳定；0&lt;λ&lt;1 时下降。注意：只有当 λ>1 且为定值时，才呈“J”形增长。
+        </p>
+      </div>
+
+      <h3>3. 增长率与增长速率的区别</h3>
+      <div class="warning-box">
+        <strong>⚠️ 易错点警示：</strong>
+        <ul>
+          <li><strong>增长率</strong> = (N<sub>t</sub> - N<sub>t-1</sub>) / N<sub>t-1</sub> = <strong>λ - 1</strong>。在“J”形曲线中，λ恒定，因此<strong>增长率恒定不变</strong>。</li>
+          <li><strong>增长速率</strong> = (N<sub>t</sub> - N<sub>t-1</sub>) / Δt。在“J”形曲线中，由于基数越来越大，<strong>增长速率持续增大</strong>（曲线斜率越来越陡）。</li>
+        </ul>
+      </div>
+
+      <h3>4. 实例</h3>
+      <p>实验室培养条件下的细菌/草履虫早期；外来物种（如水葫芦、福寿螺）入侵初期的爆发式增长；200多年来世界人口的增长。</p>
+    </div>
+
+    <!-- Section 4: S形增长 -->
+    <div class="section" id="sec-s">
+      <h2>📉 三、种群增长的“S”形曲线</h2>
+      
+      <h3>1. 产生条件与环境阻力</h3>
+      <p><span class="badge badge-orange">现实状态</span> 自然资源和空间总是有限的。当种群密度增大时，种内竞争加剧，天敌增加，导致出生率降低、死亡率升高。</p>
+      <p><strong>环境阻力：</strong>阻碍种群按“J”形增长的种种限制因素（食物、空间、天敌、气候等）。</p>
+
+      <h3>2. 核心概念：K值与K/2</h3>
+      <div class="knowledge-grid">
+        <div class="knowledge-card" style="border-left: 4px solid var(--info);">
+          <h3>K值（环境容纳量）</h3>
+          <p>在环境条件不受破坏的情况下，一定空间中所能维持的种群<strong>最大数量</strong>。</p>
+          <p><span class="badge badge-blue">特点</span> K值不是固定不变的，会随环境条件的改变而变化。</p>
+        </div>
+        <div class="knowledge-card" style="border-left: 4px solid var(--accent);">
+          <h3>K/2 值</h3>
+          <p>种群数量达到K/2时，<strong>增长速率最大</strong>（曲线拐点，斜率最大）。</p>
+          <p><span class="badge badge-orange">特点</span> 资源再生能力最强，是可持续利用的最佳节点。</p>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="chart-container">
+        <canvas id="growthChart" width="750" height="380"></canvas>
+        <div class="chart-controls">
+          <button class="chart-btn active" onclick="drawChart('both', this)">J形 + S形对比</button>
+          <button class="chart-btn" onclick="drawChart('j', this)">仅J形</button>
+          <button class="chart-btn" onclick="drawChart('s', this)">仅S形</button>
+          <button class="chart-btn" onclick="animateChart(this)">▶ 动态演示</button>
+        </div>
+      </div>
+
+      <h3>3. K值与K/2的实践应用（重点）</h3>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>应用场景</th>
+              <th>目标</th>
+              <th>具体措施与原理</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>野生生物保护</strong></td>
+              <td>增大种群数量</td>
+              <td>建立自然保护区，改善栖息环境 → <strong>提高K值</strong></td>
+            </tr>
+            <tr>
+              <td><strong>渔业捕捞</strong></td>
+              <td>获得最大可持续产量</td>
+              <td>捕捞后使种群数量维持在 <strong>K/2</strong> 左右（此时增长速率最大，恢复最快）</td>
+            </tr>
+            <tr>
+              <td><strong>有害生物防治</strong></td>
+              <td>控制种群数量</td>
+              <td>硬化地面、封存粮食、引入天敌 → <strong>降低K值</strong>；严防数量达到 <strong>K/2</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Section 5: 波动与下降 -->
+    <div class="section" id="sec-fluctuation">
+      <h2>🌊 四、种群数量的波动和下降</h2>
+      <p>在自然界，大多数种群的数量总是在<strong>波动</strong>的。处于波动状态的种群，在特定条件下可能会出现<strong>下降</strong>甚至消亡。</p>
+
+      <h3>1. 影响种群数量变化的因素</h3>
+      <ul>
+        <li><strong>非生物因素：</strong>气候（温度、降水）、季节变化、自然灾害等。</li>
+        <li><strong>生物因素：</strong>食物、天敌、传染病、种内竞争、种间竞争等。</li>
+      </ul>
+
+      <h3>2. 波动的类型</h3>
+      <div class="knowledge-grid">
+        <div class="knowledge-card">
+          <h3>非周期性波动</h3>
+          <p>大多数自然种群的数量波动是不规则的，受气候突变、疾病爆发等偶然因素影响。</p>
+        </div>
+        <div class="knowledge-card">
+          <h3>周期性波动</h3>
+          <p>少数种群呈现规律的周期变化。例如：北极旅鼠和北极狐每隔3~4年出现一次数量高峰（捕食者-猎物模型）。</p>
+        </div>
+      </div>
+
+      <details>
+        <summary>📖 拓展阅读：种群数量的下降与灭绝</summary>
+        <div class="details-content">
+          <p>当环境遭到严重破坏（如栖息地丧失、过度捕捞、严重污染）时，种群数量会急剧下降。如果种群数量低于<strong>最小存活种群（MVP）</strong>，可能会因为近亲繁殖、遗传多样性丧失等原因走向灭绝。</p>
+          <p><strong>保护生物学启示：</strong>保护濒危物种不仅要保护个体，更要保护其栖息地，维持足够大的种群数量以保证基因交流。</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Section 6: 探究实验 -->
+    <div class="section" id="sec-exp">
+      <h2>🔬 五、探究·实践：培养液中酵母菌种群数量的变化</h2>
+      
+      <h3>1. 实验原理与步骤</h3>
+      <ul>
+        <li><strong>原理：</strong>酵母菌在液体培养基中繁殖，其种群数量变化受营养、空间、代谢废物（如酒精、CO₂）和pH等因素影响，预期呈“S”形增长后下降。</li>
+        <li><strong>计数方法：</strong><strong>抽样检测法</strong>，使用<strong>血细胞计数板</strong>在显微镜下计数。</li>
+        <li><strong>对照设置：</strong>本实验<strong>不需要</strong>另设对照组，因为时间上形成了<strong>自身前后对照</strong>；但需要设置<strong>重复组</strong>求平均值以减小误差。</li>
+      </ul>
+
+      <h3>2. 血细胞计数板的使用规范</h3>
+      <div class="warning-box">
+        <strong>⚠️ 操作易错点：</strong>
+        <ol>
+          <li><strong>先盖后滴：</strong>先将盖玻片盖在计数室上，再用滴管将菌液滴在盖玻片边缘，让其自行渗入。</li>
+          <li><strong>吸去多余：</strong>用滤纸吸去多余菌液，待酵母菌沉降到计数室底部后再观察。</li>
+          <li><strong>摇匀取样：</strong>每次取样前必须将试管轻轻振荡摇匀，否则计数结果偏小（酵母菌沉降在底部）。</li>
+          <li><strong>芽体处理：</strong>对于出芽的酵母菌，当芽体体积达到母细胞一半时，计为两个菌体。</li>
+        </ol>
+      </div>
+
+      <h3>3. 互动计算器：酵母菌数量估算</h3>
+      <p>假设使用的是 <strong>25×16</strong> 规格的血细胞计数板（1个计数室有25个中方格，共400个小方格，容积为0.1mm³）。请根据显微镜观察数据计算1mL原液中的菌数：</p>
+      <div class="calc-grid" style="margin-top:1rem;">
+        <div>
+          <label for="cellCount">80个小方格内的总菌数</label>
+          <input type="number" id="cellCount" value="40" min="0">
+        </div>
+        <div>
+          <label for="dilution">稀释倍数（未稀释填1）</label>
+          <input type="number" id="dilution" value="100" min="1">
+        </div>
+        <button onclick="calculateYeast()" style="grid-column: 1/-1; padding:0.7rem; background:var(--info); color:white; border:none; border-radius:6px; cursor:pointer; font-size:1rem; font-weight:600;">计算 1mL 菌液总菌数</button>
+        <div id="calcResult" class="calc-result" style="display:none;"></div>
+      </div>
+      <p style="font-size:0.85rem; color:#666; margin-top:0.5rem;">
+        * 计算公式：1mL菌数 = (80小格总菌数 / 80) × 400 × 10,000 × 稀释倍数。 (注：1mL = 1cm³ = 1000mm³，计数室容积0.1mm³，故乘10000)
+      </p>
+    </div>
+
+    <!-- Section 7: 随堂测验 -->
+    <div class="section" id="sec-quiz">
+      <h2>🧪 六、随堂综合测验</h2>
+
+      <!-- Q1 -->
+      <div style="margin-bottom: 2rem;">
+        <p><strong>1. 在“S”形增长曲线中，种群增长速率最大的点是？</strong></p>
+        <div id="quiz1-container">
+          <div class="quiz-option" data-letter="A" onclick="checkAnswer('quiz1', this, false)">种群数量达到K值时</div>
+          <div class="quiz-option" data-letter="B" onclick="checkAnswer('quiz1', this, true)">种群数量达到K/2时</div>
+          <div class="quiz-option" data-letter="C" onclick="checkAnswer('quiz1', this, false)">种群数量刚超过K/2时</div>
+          <div class="quiz-option" data-letter="D" onclick="checkAnswer('quiz1', this, false)">环境阻力最大时</div>
+        </div>
+        <div id="quiz1-explanation" class="explanation">
+          <strong>📝 解析：</strong>在“S”形增长中，K/2时种群增长速率达到最大值（曲线拐点处斜率最大）。K值时增长速率为0，种群数量稳定。
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div style="margin-bottom: 2rem;">
+        <p><strong>2. 下列关于环境容纳量（K值）的叙述，正确的是？</strong></p>
+        <div id="quiz2-container">
+          <div class="quiz-option" data-letter="A" onclick="checkAnswer('quiz2', this, false)">K值是固定不变的常数</div>
+          <div class="quiz-option" data-letter="B" onclick="checkAnswer('quiz2', this, false)">种群数量达到K值后一定会下降</div>
+          <div class="quiz-option" data-letter="C" onclick="checkAnswer('quiz2', this, true)">环境条件改变时，K值也会改变</div>
+          <div class="quiz-option" data-letter="D" onclick="checkAnswer('quiz2', this, false)">K值只与食物有关</div>
+        </div>
+        <div id="quiz2-explanation" class="explanation">
+          <strong>📝 解析：</strong>K值取决于环境条件（食物、空间、天敌、气候等多种因素），当环境条件改变时，K值也会相应变化。种群数量在K值附近波动，并非一定下降。
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div style="margin-bottom: 2rem;">
+        <p><strong>3. 在“探究培养液中酵母菌种群数量的变化”实验中，下列操作错误的是？</strong></p>
+        <div id="quiz3-container">
+          <div class="quiz-option" data-letter="A" onclick="checkAnswer('quiz3', this, false)">从试管中吸出培养液进行计数前，需将试管轻轻振荡几次</div>
+          <div class="quiz-option" data-letter="B" onclick="checkAnswer('quiz3', this, true)">先滴加培养液，再盖上盖玻片，然后进行显微镜观察</div>
+          <div class="quiz-option" data-letter="C" onclick="checkAnswer('quiz3', this, false)">本实验不需要设置空白对照组，但需要设置重复组</div>
+          <div class="quiz-option" data-letter="D" onclick="checkAnswer('quiz3', this, false)">对于压在小方格界线上的酵母菌，只计数相邻两边及其顶角的菌</div>
+        </div>
+        <div id="quiz3-explanation" class="explanation">
+          <strong>📝 解析：</strong>B选项错误。使用血细胞计数板时，必须<strong>先盖盖玻片</strong>，再将培养液滴在盖玻片边缘让其自行渗入。如果先滴液后盖片，容易产生气泡，且会导致计数室内液体体积偏大，使计数结果偏高。
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div>
+        <p><strong>4. 某海域实行休渔期制度，从种群数量变化的角度分析，其主要目的是？</strong></p>
+        <div id="quiz4-container">
+          <div class="quiz-option" data-letter="A" onclick="checkAnswer('quiz4', this, false)">降低环境容纳量（K值）</div>
+          <div class="quiz-option" data-letter="B" onclick="checkAnswer('quiz4', this, true)">使鱼类种群数量恢复到K/2左右，以获得最大持续产量</div>
+          <div class="quiz-option" data-letter="C" onclick="checkAnswer('quiz4', this, false)">使鱼类种群数量达到K值，此时增长速率最大</div>
+          <div class="quiz-option" data-letter="D" onclick="checkAnswer('quiz4', this, false)">消除种内竞争，使鱼类呈“J”形增长</div>
+        </div>
+        <div id="quiz4-explanation" class="explanation">
+          <strong>📝 解析：</strong>休渔期是为了让过度捕捞的鱼类种群得以恢复。K值时增长速率为0；K/2时增长速率最大，资源再生能力最强。因此，合理捕捞和休渔的目的是使种群数量维持在K/2左右，从而实现渔业资源的可持续利用。
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 8: 总结 -->
+    <div class="section" id="sec-summary">
+      <h2>🌍 七、课堂总结与课后探究</h2>
+      
+      <h3>核心思维导图</h3>
+      <div style="background:#f8f9fa; padding:1.5rem; border-radius:8px; border:1px dashed #ccc;">
+        <p><strong>种群数量的变化</strong></p>
+        <ul>
+          <li><strong>建构模型：</strong>观察 → 假设 → 建立(公式/曲线) → 检验</li>
+          <li><strong>“J”形增长：</strong>理想条件 | N<sub>t</sub>=N<sub>0</sub>λ<sup>t</sup> | 增长率恒定，增长速率增加</li>
+          <li><strong>“S”形增长：</strong>现实条件 | 环境阻力 | K值(容纳量) | K/2(增长速率最大)</li>
+          <li><strong>波动与下降：</strong>受气候、食物、天敌等影响 | 周期/非周期波动</li>
+          <li><strong>探究实验：</strong>酵母菌 | 抽样检测 | 血细胞计数板 | 自身对照</li>
+        </ul>
+      </div>
+
+      <h3>课后探究任务</h3>
+      <div class="interactive-box">
+        <ol>
+          <li><strong>案例分析：</strong>查阅资料，分析“澳大利亚引入狐狸控制兔子，为何狐狸数量初期呈J形增长，后期转为S形？兔子数量为何没有彻底灭绝？”</li>
+          <li><strong>实践应用：</strong>如果你负责管理一个城市公园的流浪猫种群，结合K值和K/2的概念，你会采取哪些符合生态学原理的措施？（提示：绝育、领养、控制食物来源）</li>
+          <li><strong>跨学科思考：</strong>人类人口增长目前处于“S”形曲线的哪个阶段？如何实现人口与资源环境的协调发展？</li>
+        </ol>
+        <p style="color:#555; font-size:0.9rem; margin-top:0.5rem;">💡 提交方式：请将探究报告上传至班级网课平台讨论区，下节课我们将进行小组汇报。</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2026 师范专业课程作业 · 网课资源构建项目 | 基于新课标与大单元教学理念开发 | 支持响应式浏览</p>
+  </footer>
+
+  <script>
+    // ===== Progress Bar & TOC Highlight =====
+    const sections = document.querySelectorAll('.section');
+    const tocLinks = document.querySelectorAll('.toc-bar a');
+
+    window.addEventListener('scroll', () => {
+      // Progress
+      const scrollTop = document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById('progressBar').style.width = (scrollTop / scrollHeight) * 100 + '%';
+
+      // TOC Highlight
+      let current = '';
+      sections.forEach(sec => {
+        const sectionTop = sec.offsetTop - 100;
+        if (scrollTop >= sectionTop) current = sec.getAttribute('id');
+      });
+      tocLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+      });
+    });
+
+    // ===== Save Thought =====
+    function saveThought() {
+      const input = document.getElementById('thought-input');
+      const feedback = document.getElementById('thought-feedback');
+      if (!input.value.trim()) {
+        feedback.textContent = "⚠️ 请先输入你的思考哦~";
+        feedback.style.color = "#e65100";
+        feedback.style.display = "block";
+        return;
+      }
+      localStorage.setItem('bio_thought', input.value);
+      feedback.innerHTML = `✅ 已记录！<br><strong>教师提示：</strong>初期近似“J”形增长，后期受营养耗竭、代谢废物积累等环境阻力影响，转为“S”形增长甚至下降。`;
+      feedback.style.color = "#2e7d32";
+      feedback.style.display = "block";
+      input.disabled = true;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('bio_thought');
+      if (saved) document.getElementById('thought-input').value = saved;
+      drawChart('both', document.querySelector('.chart-btn'));
+    });
+
+    // ===== Lambda Slider =====
+    const lambdaSlider = document.getElementById('lambdaSlider');
+    const lambdaValue = document.getElementById('lambdaValue');
+    const lambdaStatus = document.getElementById('lambdaStatus');
+
+    lambdaSlider.addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      lambdaValue.textContent = val.toFixed(1);
+      if (val > 1) {
+        lambdaStatus.textContent = '种群数量增加 (J形增长前提)';
+        lambdaStatus.className = 'badge';
+      } else if (val === 1) {
+        lambdaStatus.textContent = '种群数量稳定';
+        lambdaStatus.className = 'badge badge-blue';
+      } else {
+        lambdaStatus.textContent = '种群数量下降';
+        lambdaStatus.className = 'badge badge-red';
+      }
+    });
+
+    // ===== Yeast Calculator =====
+    function calculateYeast() {
+      const count = parseFloat(document.getElementById('cellCount').value) || 0;
+      const dilution = parseFloat(document.getElementById('dilution').value) || 1;
+      // Formula: (count / 80) * 400 * 10000 * dilution
+      const result = (count / 80) * 400 * 10000 * dilution;
+      const resultDiv = document.getElementById('calcResult');
+      resultDiv.style.display = 'block';
+      resultDiv.innerHTML = `1mL 原菌液中的酵母菌总数约为：<br><span style="font-size:1.4rem; color:var(--danger);">${result.toExponential(2)} 个</span>`;
+    }
+
+    // ===== Quiz System =====
+    function checkAnswer(quizId, el, isCorrect) {
+      const container = document.getElementById(quizId + '-container');
+      const options = container.querySelectorAll('.quiz-option');
+      const explanation = document.getElementById(quizId + '-explanation');
+
+      options.forEach(opt => opt.classList.add('disabled'));
+
+      if (isCorrect) {
+        el.classList.add('correct');
+      } else {
+        el.classList.add('wrong');
+        options.forEach(opt => {
+          if (opt.onclick && opt.onclick.toString().includes('true')) {
+            opt.classList.add('show-correct');
+          }
+        });
+      }
+      explanation.classList.add('show');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('quiz-option') && !e.target.classList.contains('disabled')) {
+        e.preventDefault();
+        e.target.click();
+      }
+    });
+
+    // ===== Chart Drawing =====
+    let animationId = null;
+
+    function drawChart(mode, btnEl) {
+      if (animationId) { cancelAnimationFrame(animationId); animationId = null; }
+      if (btnEl) {
+        document.querySelectorAll('.chart-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+
+      const canvas = document.getElementById('growthChart');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pad = { top: 30, right: 50, bottom: 50, left: 60 };
+      const cW = W - pad.left - pad.right, cH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Axes
+      ctx.strokeStyle = '#555'; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top); ctx.lineTo(pad.left, H - pad.bottom);
+      ctx.lineTo(W - pad.right, H - pad.bottom); ctx.stroke();
+
+      ctx.fillStyle = '#333'; ctx.font = '13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('时间 (t)', W / 2, H - 10);
+      ctx.save(); ctx.translate(15, H / 2); ctx.rotate(-Math.PI / 2);
+      ctx.fillText('种群数量 (N)', 0, 0); ctx.restore();
+
+      const N0 = 10, K = 500, lambda = 1.3, r = 0.08, steps = 60, maxVal = K * 1.4;
+      const toX = t => pad.left + (t / steps) * cW;
+      const toY = v => H - pad.bottom - (v / maxVal) * cH;
+
+      // Grid
+      ctx.strokeStyle = '#eee'; ctx.lineWidth = 0.5;
+      for (let i = 1; i <= 5; i++) {
+        const y = H - pad.bottom - (i / 5) * cH;
+        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y); ctx.stroke();
+      }
+
+      // K line
+      if (mode === 'both' || mode === 's') {
+        ctx.strokeStyle = '#999'; ctx.setLineDash([5, 5]); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(pad.left, toY(K)); ctx.lineTo(W - pad.right, toY(K)); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#666'; ctx.textAlign = 'left'; ctx.font = '12px sans-serif';
+        ctx.fillText('K (环境容纳量)', W - pad.right - 110, toY(K) - 8);
+        
+        // K/2 line
+        ctx.strokeStyle = '#ccc'; ctx.setLineDash([3, 3]); ctx.lineWidth = 0.8;
+        ctx.beginPath(); ctx.moveTo(pad.left, toY(K/2)); ctx.lineTo(W - pad.right, toY(K/2)); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillText('K/2', pad.left + 5, toY(K/2) - 6);
+      }
+
+      // J curve
+      if (mode === 'both' || mode === 'j') {
+        ctx.strokeStyle = '#e53935'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let t = 0; t <= steps; t++) {
+          const v = Math.min(N0 * Math.pow(lambda, t), maxVal);
+          t === 0 ? ctx.moveTo(toX(t), toY(v)) : ctx.lineTo(toX(t), toY(v));
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#e53935'; ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('J形曲线', toX(steps - 10), toY(N0 * Math.pow(lambda, steps - 5)) - 10);
+      }
+
+      // S curve
+      if (mode === 'both' || mode === 's') {
+        ctx.strokeStyle = '#1565c0'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let t = 0; t <= steps; t++) {
+          const v = K / (1 + (K / N0 - 1) * Math.exp(-r * t));
+          t === 0 ? ctx.moveTo(toX(t), toY(v)) : ctx.lineTo(toX(t), toY(v));
+        }
+        ctx.stroke();
+        
+        let kHalfT = 0;
+        for (let t = 0; t <= steps; t++) { if (K / (1 + (K / N0 - 1) * Math.exp(-r * t)) >= K / 2) { kHalfT = t; break; } }
+        ctx.fillStyle = '#ff6f00';
+        ctx.beginPath(); ctx.arc(toX(kHalfT), toY(K/2), 5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '11px sans-serif';
+        ctx.fillText('K/2（增长最快）', toX(kHalfT) + 8, toY(K/2) - 8);
+        
+        ctx.fillStyle = '#1565c0'; ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('S形曲线', toX(steps) - 60, toY(K) + 20);
+      }
+    }
+
+    function animateChart(btnEl) {
+      if (animationId) { cancelAnimationFrame(animationId); animationId = null; }
+      document.querySelectorAll('.chart-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+
+      const canvas = document.getElementById('growthChart');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pad = { top: 30, right: 50, bottom: 50, left: 60 };
+      const cW = W - pad.left - pad.right, cH = H - pad.top - pad.bottom;
+      const N0 = 10, K = 500, lambda = 1.3, r = 0.08, steps = 60, maxVal = K * 1.4;
+      const toX = t => pad.left + (t / steps) * cW;
+      const toY = v => H - pad.bottom - (v / maxVal) * cH;
+
+      let step = 0;
+      function frame() {
+        ctx.clearRect(0, 0, W, H);
+        ctx.strokeStyle = '#555'; ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, pad.top); ctx.lineTo(pad.left, H - pad.bottom);
+        ctx.lineTo(W - pad.right, H - pad.bottom); ctx.stroke();
+
+        ctx.fillStyle = '#333'; ctx.font = '13px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('时间 (t)', W / 2, H - 10);
+
+        // K line
+        ctx.strokeStyle = '#999'; ctx.setLineDash([5, 5]); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(pad.left, toY(K)); ctx.lineTo(W - pad.right, toY(K)); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#666'; ctx.textAlign = 'left'; ctx.font = '11px sans-serif';
+        ctx.fillText('K', W - pad.right + 5, toY(K) + 4);
+
+        // J
+        ctx.strokeStyle = '#e53935'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let t = 0; t <= step; t++) {
+          const v = Math.min(N0 * Math.pow(lambda, t), maxVal);
+          t === 0 ? ctx.moveTo(toX(t), toY(v)) : ctx.lineTo(toX(t), toY(v));
+        }
+        ctx.stroke();
+
+        // S
+        ctx.strokeStyle = '#1565c0'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let t = 0; t <= step; t++) {
+          const v = K / (1 + (K / N0 - 1) * Math.exp(-r * t));
+          t === 0 ? ctx.moveTo(toX(t), toY(v)) : ctx.lineTo(toX(t), toY(v));
+        }
+        ctx.stroke();
+
+        // Dots
+        if (step > 0) {
+          const jv = Math.min(N0 * Math.pow(lambda, step), maxVal);
+          ctx.fillStyle = '#e53935'; ctx.beginPath(); ctx.arc(toX(step), toY(jv), 4, 0, Math.PI * 2); ctx.fill();
+          const sv = K / (1 + (K / N0 - 1) * Math.exp(-r * step));
+          ctx.fillStyle = '#1565c0'; ctx.beginPath(); ctx.arc(toX(step), toY(sv), 4, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Legend
+        ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#e53935'; ctx.fillText('● J形', W - 100, pad.top + 15);
+        ctx.fillStyle = '#1565c0'; ctx.fillText('● S形', W - 100, pad.top + 35);
+
+        step++;
+        if (step <= steps) animationId = requestAnimationFrame(frame);
+      }
+      frame();
+    }
+  </script>
+</body>
+</html>
